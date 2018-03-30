@@ -84,5 +84,8 @@ Derived from entity class, represents a terrain in-game. Loads a heightmap from 
 
 #### DebugDraw 
 
+[Check out the wiki page for Debug Draw.](https://github.com/nitvic793/rotvic-engine/wiki/Debug-Draw)
+
 #### In-Game Console
 
+[Check out the wiki page for console.](https://github.com/nitvic793/rotvic-engine/wiki/Console)
