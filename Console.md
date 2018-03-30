@@ -55,3 +55,8 @@ console->RegisterCommand("CustomCommand", [&](std::vector<std::string> params)
 ```
 
 where `params` is a list of parameters passed to the command. So, for example calling `CustomCommand x y z` will fill the params vector accordingly. 
+
+## Known Issues
+
+* The caret's position is not completely accurate in the on-screen console.
+* Arrow keys are not supported yet to move the caret around
