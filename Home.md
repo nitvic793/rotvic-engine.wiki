@@ -41,6 +41,11 @@ An entity represents any object that will be part of the game instance or game "
 
 For example, `entities["myEntity"]->SetPosition(Vector3(1,1,1))` sets the position of the object in the game world. The entity class can be inherited and tweaked to define more custom behavior if required. 
 
+Each entity has a rigidBody that contains its physics properties (velocities, positions, colliders, etc.). Colliders can be added to entities by calling the desired Create[ColliderType]Collider() method with the right parameters.
+
+#### "Scripting"
+There is an extendable Script class for "scripting" purposes. Simply create a new class in your Game and extend Script. Code away, and when you're done, create an instance in a vector of Script* objects in Game using the "new" keyword and pass that into the constructor for an entity. The entity will the run the Start method on startup and the Update every frame. You can also use <dynamic_cast> in Game to access any specialty functions you wrote in the script.
+
 #### Rendering Details
 
 - Meshes: Each entity can have a mesh associated with it. This mesh represents the 3D model of the entity.
