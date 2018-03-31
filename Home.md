@@ -98,4 +98,6 @@ Derived from entity class, represents a terrain in-game. Loads a heightmap from 
 
 #### Fbx Loader
 
-This class loads mesh and animation data from fbx files. It also keeps a track of the bones, their heirarchy and their transform inverse (which is used in the vertex shader to calculate the final position of a vertex during animation). It first initializes FBX SDK and it's numerous data structures. It then reads the file for mesh data (vertices, indices, normals, etc) which it passes on to the Mesh class. It also computes the transform matrices of bones during the animation clip which is the other component required for calculating the vertice's final position.
+This class loads mesh and animation data from fbx files. It also keeps a track of the bones, their heirarchy and their transform inverse (which is used in the vertex shader to calculate the final position of a vertex during animation). It first initializes FBX SDK and it's numerous data structures. It then reads the file for mesh data (vertices, indices, normals, etc) which it passes on to the Mesh class. For skeletal animation (where there are complex joint hierarchies)vertices require "Bone Ids" and "Bone Weights" for calculating how much a bone will influence the vertex's final position.
+
+It also computes the transform matrices of bones during the animation clip which is the other component required for animation calculation. A lot of matix multiplication is required, 
