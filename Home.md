@@ -4,6 +4,7 @@
 ### Introduction
 
 DirectX11 based Game engine. This document aims to provide an overall idea of how the game is implemented.
+This engine uses ReactPhysics3D for physics and collisions. ReactPhysics3D is written and maintained by Daniel Chappuis. GitHub: https://github.com/DanielChappuis/reactphysics3d
 
 ### Solution Structure
 
