@@ -56,6 +56,14 @@ console->RegisterCommand("CustomCommand", [&](std::vector<std::string> params)
 
 where `params` is a list of parameters passed to the command. So, for example calling `CustomCommand x y z` will fill the params vector accordingly. 
 
+## Misc Commands
+
+Other commands implemented in the non-engine code. 
+
+### SwitchCam
+
+`SwitchCam` while running the game will toggle between the FreeCam and the basic first person camera.
+
 ## Known Issues
 
 * The caret's position is not completely accurate in the on-screen console.
