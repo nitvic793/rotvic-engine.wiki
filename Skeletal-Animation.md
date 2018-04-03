@@ -1,7 +1,7 @@
 # Build Instructions
 
 If the NuGet Manager isn't installing DirectX, then follow these steps 
-* Select the "Project" tab in the taskbar, and from the dropdown menu select "Manage NuGet Packages"
+* Open the solution in Visual Studio. Select the "Project" tab in the taskbar, and from the dropdown menu select "Manage NuGet Packages"
 * In the top right corner there is a "Restore" option. Click it. (It should say that the NuGet package "directxtk_desktop_2015" is already installed, but some files are missing on the top)
 
 Note: There is one error that occurs occasionally "Access violation reading location 0x000001991540E000" at line 34 of Mesh.cpp. If you press restart or re-run the program a couple times, it should run. Its another issue with DirectX.
