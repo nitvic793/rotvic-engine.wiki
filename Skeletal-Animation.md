@@ -2,7 +2,7 @@
 
 ## Fbx Loader
 
-Implemented in FBXLoader.cpp
+Implemented in **FBXLoader.cpp**
 
 This is an overview of what the functions in this class do - 
 * GetAnimatedMatrixExtra() - updates the transforms of bones before each draw call to achieve animation
@@ -23,12 +23,9 @@ It also has various helper functions to navigate through the array of joints bas
 
 
 
-
-
-
 ## Shaders 
 
-Implemented in AnimationVS.hlsl, AnimationPS.hlsl
+Implemented in **AnimationVS.hlsl**, **AnimationPS.hlsl**
 
 The vertex shader (AnimationVS) takes an array of matrices (named 'bones') which stores the transforms of all bones of the character's skeleton. This is essentially one frame in an animation clip. This array gets updated before every draw call. It performs the animation calculation which as mentioned earlier, is
 
@@ -46,7 +43,7 @@ Animation blending is interpolating between two or more animation clips to achie
 
 ## Player Movement
 
-Implemented in Update() of Game.cpp
+Implemented in Update() of **Game.cpp**
 
 The player movement is scripted in Game.cpp and uses the controls W,A,D to navigate. On pressing 'W' the player's velocity is set in a forward direction. On pressing 'A' & 'D' the forward direction as well as the player entity is rotated left and right along an axis.
 
