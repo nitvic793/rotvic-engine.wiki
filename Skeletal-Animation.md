@@ -5,8 +5,8 @@
 Implemented in **FBXLoader.cpp**
 
 This is an overview of what the functions in this class do - 
-* GetAnimatedMatrixExtra() - updates the transforms of bones before each draw call to achieve animation
-* LoadNodes() - this is a recursive function that adds bones to the skeleton during initialization, since fbx files store data in tree format, with parent child relationships.
+* **GetAnimatedMatrixExtra()** - updates the transforms of bones before each draw call to achieve animation
+* **LoadNodes() **- this is a recursive function that adds bones to the skeleton during initialization, since fbx files store data in tree format, with parent child relationships.
 
 
 Most of the work for skeletal animation is done in the "FBXLoader" class, as well as some matrix multiplication in the vertex shader (The formula below). The rest of them demo is based on the DirectX engine I made during the beginning of the class.
