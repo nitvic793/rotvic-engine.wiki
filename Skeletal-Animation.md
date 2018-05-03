@@ -5,7 +5,7 @@
 Implemented in **FBXLoader.cpp**
 
 This is an overview of what the functions in this class do - 
-* **GetAnimatedMatrixExtra()** - updates the transforms of bones before each draw call to achieve animation. Also loops the animation when it ends.
+* **GetAnimatedMatrixExtra()** - updates the transforms of bones before each draw call to achieve animation. Also loops the animation when it ends and controls the speed of the animation.
 * **LoadNodes()** - this is a recursive function that adds bones to the skeleton during initialization, since fbx files store data in tree format, with parent child relationships.
 * **InitializeSdkObjects(),DestroySdkObjects(),LoadScene()**  - functions for initializing, reading and deleting objects like FBX Manager which is used to manage the data in an fbx file. 
 * **FbxAMatrixToXMFloat4x4()** - this function is used to convert matrix data from the FBX column major format to DirectX row major format.
@@ -39,7 +39,7 @@ The vertex shader (AnimationVS) takes an array of matrices (named 'bones') which
 The shader uses a combination of vertex data Bone ID and Weights to calculate the final position after being influenced by all bones. Bone ID is used to identify which bone in the skeleton is used. Weight is used to determine how strongly a bone influences a vertex. Data like normals & tangents should also be adjusted so that the lighting and texture of the model moves with the deformation of the mesh.
 
 
-## Blending Animation
+## Animation Blending
 
 Animation blending is interpolating between two or more animation clips to achieve a smooth transitions. In the demo, when the player state changes, for example when 'W' is pressed the character begins walking. The blending weight begins to increase to 1 or decrease to zero when a state transition occurs. This blending weight is passed to the vertex shader and determines the amount of interpolation between two animation clips.
 
@@ -48,5 +48,5 @@ Animation blending is interpolating between two or more animation clips to achie
 
 Implemented in Update() of **Game.cpp**
 
-The player movement is scripted in Game.cpp and uses the controls W,A,D to navigate. On pressing 'W' the player's velocity is set in a forward direction. On pressing 'A' & 'D' the forward direction as well as the player entity is rotated left and right along an axis. A collider and rigidbody is attached to the player entity. This required using some of reactphysics functions to complete
+The player movement is scripted in Game.cpp and uses the controls W,A,D to navigate. On pressing 'W' the player's velocity is set in a forward direction and the animation transition begins. On pressing 'A' & 'D' the forward direction as well as the player entity is rotated left and right along an axis. A collider and rigidbody is attached to the player entity. This required using some of reactphysics functions to complete.
 
