@@ -4,14 +4,17 @@
 
 Implemented in FBXLoader.cpp
 
+This is an overview of what the functions in this class do - 
+* GetAnimatedMatrixExtra() - updates the transforms of bones before each draw call to achieve animation
+* LoadNodes() - this is a recursive function that adds bones to the skeleton during initialization, since fbx files store data in tree format, with parent child relationships.
+
+
 Most of the work for skeletal animation is done in the "FBXLoader" class, as well as some matrix multiplication in the vertex shader (The formula below). The rest of them demo is based on the DirectX engine I made during the beginning of the class.
 
 FBXLoader loads mesh data as well as animation data from fbx files. It also keeps a track of the bones, their heirarchy and data like their transform inverse at bind pose (which is used in the vertex shader to calculate the final position of a vertex during animation). It first initializes FBX SDK and it's numerous data structures. It then reads the file for mesh data (vertices, indices, normals, etc) which it passes on to the Mesh class. For skeletal animation (where there are complex joint hierarchies)vertices require "Bone Ids" and "Bone Weights" for calculating how much a bone will influence the vertex's final position.
 
 
-
 VertexFinalPosition = BindPoseVertexPosition * JointGlobalBindPoseTransformInverse * JointGlobalTransformAtTimeT
-
 
 
 It also computes the transform matrices of bones during the animation clip which is the last component required for animation calculation. This is done in the GetAnimatedMatrixExtra function which is called in the game's draw function.  A lot of matix multiplication is carried out in this class as well as the vertex shader (AnimationVS), where each transform matrix has data on the translation, rotation and scaling of am object. Using these matrices, it is easy to calculate a position of an object with respect to another one, in this case each of the influencing bones. A vertex can only have a maximum of 4 influencing joints (since BoneID is stored in the form of a float4 whose 4 components represent 4 joint ids, similarly for weights). This class selects 4 joints with highest bone weights. This is usually a pretty accurate approximation of the actual animation, in exchange for optimization.
@@ -23,9 +26,17 @@ It also has various helper functions to navigate through the array of joints bas
 
 Implemented in AnimationVS.hlsl, AnimationPS.hlsl
 
+The vertex shader (AnimationVS) takes an array of matrices (named 'bones') which stores the transforms of all bones of the character's skeleton. This is essentially one frame in an animation clip. This array gets updated before every draw call. It performs the animation calculation which as mentioned earlier, is
+
+
+VertexFinalPosition = BindPoseVertexPosition * JointGlobalBindPoseTransformInverse * JointGlobalTransformAtTimeT
+
+
+The shader uses a combination of vertex data Bone ID and Weights to calculate the final position after being influenced by all bones. Bone ID is used to identify which bone in the skeleton is used. Weight is used to determine how strongly a bone influences a vertex. Data like normals & tangents should also be adjusted so that the lighting and texture of the model moves with the deformation of the mesh.
+
 
 ## Blending Animation
 
-
+Animation blending is interpolating between two or more animation clips to achieve a smooth transitions. In this
 
 
