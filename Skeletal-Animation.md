@@ -22,6 +22,10 @@ It also computes the transform matrices of bones during the animation clip which
 It also has various helper functions to navigate through the array of joints based on their parent-child relationships. Data in fbx files are stored in the form of a tree of nodes. Each node has different types, like a mesh would be eMesh type and a joint would be eSkeleton type. the AnimEvaluator class in the fbx sdk is used to interpolate between keyframes in an animation clip
 
 
+
+
+
+
 ## Shaders 
 
 Implemented in AnimationVS.hlsl, AnimationPS.hlsl
