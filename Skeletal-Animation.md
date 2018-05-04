@@ -4,7 +4,15 @@
 
 Implemented in **FBXLoader.cpp**
 
-This is an overview of what the functions in this class do - 
+Overview of data stored - 
+* **Joint** - a unit that represents a bone, storing data like a transform, inverse transform, parent index, etc.
+* **Transform** - a 4x4 matrix holding data representing the translation, rotation & scale. There is quite a bit of matrix multiplication required for animation.
+* **Skeleton** - a collection of Joints that represents the pose of the character in one frame 
+* **Animation Time** - used to read transform data from the fbx file to determine which frame in the animation clip should be displayed and also loop once the animation is done.
+* **FBX SDK objects** - used to read the fbx file.
+
+
+Overview of what the functions in this class do - 
 * **GetAnimatedMatrixExtra()** - updates the transforms of bones before each draw call to achieve animation. Also loops the animation when it ends and controls the speed of the animation.
 * **LoadNodes()** - this is a recursive function that adds bones to the skeleton during initialization, since fbx files store data in tree format, with parent child relationships.
 * **InitializeSdkObjects(),DestroySdkObjects(),LoadScene()**  - functions for initializing, reading and deleting objects like FBX Manager which is used to manage the data in an fbx file. 
