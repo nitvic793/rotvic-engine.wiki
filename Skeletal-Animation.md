@@ -20,8 +20,6 @@ Overview of what the functions in this class do -
 *  **GetMesh()** - retrieves the mesh vertex data such as position, normals, texture coordinates, bone IDs & weights,etc
 * **FindJointIndex(),GetJointGlobalTransform()** - functions to retrieve the data of a single joint 
 
-Most of the work for skeletal animation is done in the "FBXLoader" class, as well as some matrix multiplication in the vertex shader (The formula below). The rest of them demo is based on the DirectX engine I made during the beginning of the class.
-
 FBXLoader loads mesh data as well as animation data from fbx files. It also keeps a track of the bones, their heirarchy and data like their transform inverse at bind pose (which is used in the vertex shader to calculate the final position of a vertex during animation). It first initializes FBX SDK and it's numerous data structures. It then reads the file for mesh data (vertices, indices, normals, etc) which it passes on to the Mesh class. For skeletal animation (where there are complex joint hierarchies)vertices require "Bone Ids" and "Bone Weights" for calculating how much a bone will influence the vertex's final position.
 
 
