@@ -4,7 +4,23 @@ The game engine has an in-game console which can be leveraged for debug purposes
 
 ## Instantiation
 
-The console is instantiated with the instantiation of CoreGame where the core game provides the input context to the console system as it requires the windows message pump to send in `WM_CHAR` events to the console for input processing. Console is a singleton, hence can be retrieved by calling `Console::GetInstance()`.  
+The console is instantiated with the instantiation of CoreGame where the core game provides the input context to the console system as it requires the windows message pump to send in `WM_CHAR` events to the console for input processing. Console is a singleton, hence can be retrieved by calling `Console::GetInstance()`. 
+
+## Enabling the console
+
+The tilde(~) key will enable the console on screen. Pressing the same key again or pressing the escape key will close the console. 
+
+## Writing to the console
+
+The console has two functions which can be invoked to write to the console "screen" - `Console::WriteLine(std::wstring, XMFLOAT4 Color)` or `Console::WriteLine(std::wstring, ConsoleCommandType)`. Both methods are similar in functionality except that in the former you can specify the color in which the text should be written while in the latter you can specify the message type as an enum - Info, Success or Error. `Info` will print the text blue in color, `Success` will print it in green while `Error` will print it in red. 
+
+## Listing all commands
+
+The command `list` will list all available commands on the right of the screen. Typing in 'list' again will disable the list. 
+
+## Command help
+
+You can view help for any command by typing in the command `help commandname`. The help will usually explain the syntax of the commands along with a brief explanation of what it does. 
 
 ## In-built commands
 
@@ -62,7 +78,7 @@ Other commands implemented in the non-engine code.
 
 ### SwitchCam
 
-`SwitchCam` while running the game will toggle between the FreeCam and the basic first person camera.
+`SwitchCam` while running the game will toggle between the FreeCam and the basic third person camera.
 
 ## Known Issues
 
