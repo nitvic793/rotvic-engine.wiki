@@ -66,6 +66,8 @@ http://www.codinglabs.net/article_world_view_projection_matrix.aspx
 ## Credits
 
 Axe (player model) by Dota2
+
 Weapon models by 3dregenerator at free3d.com
-Shednija (enemy model) by poke_master at free3d.com
+
+Shedinja (enemy model) by poke_master at free3d.com
 
