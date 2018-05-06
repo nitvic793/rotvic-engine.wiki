@@ -56,3 +56,11 @@ Implemented in Update() of **Game.cpp**
 
 The player movement is scripted in Game.cpp and uses the controls W,A,D to navigate. On pressing 'W' the player's velocity is set in a forward direction and the animation transition begins. On pressing 'A' & 'D' the forward direction as well as the player entity is rotated left and right along an axis. A collider and rigidbody is attached to the player entity. This required using some of reactphysics functions to complete.
 
+
+## Links
+
+https://www.gamedev.net/articles/programming/graphics/how-to-work-with-fbx-sdk-r3582
+http://www.codinglabs.net/article_world_view_projection_matrix.aspx
+
+
+## Credits
