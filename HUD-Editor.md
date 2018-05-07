@@ -22,7 +22,7 @@ To delete an element, click the element, then click the Delete Element button.
 <h3>Image Element Values:</h3>
 <ul>
 <li>Image: This is the file path for the image shown by the element, edit it by clicking the box and selecting a new valid image file.</li>
-<li>Tint: This is the color that is applied as an overlay when rendering the image element in-engine. CLick the swatch and use the color picker to choose a color. The ability to preview this tint on the element in the editor will come in a future update.</li>
+<li>Tint: This is the color that is applied as an overlay when rendering the image element in-engine. Click the swatch and use the color picker to choose a color. Use white for no tint. The ability to preview this tint on the element in the editor will come in a future update.</li>
 <li>Scale X,Y: These are the scaling values relative to 1,1 for the image horizontally and vertically. Use the arrows in the control boxes, or enter the values yourself. Uncheck the Lock Aspect Ratio box if you wish to squash or stretch the image.</li></ul>
 <h1>Exporting and Engine Use</h1>
 When you click the Export to Engine button, any image files are copied over to the Assets/Images directory, and all the elements are output to Assets/GameHUD.json
