@@ -61,7 +61,7 @@ Ex.
 ```C++
 new UIText(XMFLOAT3 position, std::wstring text, float size, SpriteFont* font, XMFLOAT4 color); // Constructor for UIText new UIImage(XMFLOAT3 position, XMFLOAT4 tint, std::string imageFilePath, SystemCore* core, XMFLOAT2 scale); // Constructor for UIImage
 uiCanvas->AddComponent(UIComponent* element, std::string key); // Add an element to the UI element map
-uiCanvas->mUIElements; // Get a component from the map
+uiCanvas->mUIElements[std::string key]; // Get a component from the map
 uiCanvas->RemoveComponent(std::string key); // Add an element to the UI element map
 ```
 
