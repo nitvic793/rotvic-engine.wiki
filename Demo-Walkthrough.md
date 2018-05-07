@@ -1,18 +1,23 @@
 # Engine Demo
 
-All of the demo code can be seen in the Game.Core project. The following are the features implemented in this demo -
+All of the demo code can be seen in the Game.Core project. The following are the features implemented in this demo:
 
-### Player Movement
+## Loading Screen
+
+The loading screen consists of a "Loading.." text on screen along with a green grid drawn on-screen. This scene is interactive while resource loading takes place. The scene has an active "free camera" which can we moved with W,A,S and D keys. The camera can also be rotated by holding down the left button and moving the mouse. The following are the systems which majorly play a role in this:
+- *Async Resource Loading*: ResourceManager loads the level asynchronously while allowing other operations.
+- *DebugDraw*: The grid being drawn uses the debug draw system.
+- *UI Canvas*: The canvas system is used to write "Loading..." on-screen.
+
+## Player Movement
 
 Use W,A,D for navigation of the player (human character). On pressing 'W' the player moves forward and begins the walking animation. On pressing 'A' or 'D' the player is rotated as well as it's movement direction.
 
-
-### Weapons System
+## Weapons System
 
 Press 'Z' to switch between weapons. There are 3 weapon models in this demo. These weapons also move with the bone they are attached to (hand bone in this demo), as well as with the player as a whole. More info on skeletal animation page
 
-
-### Asynchronous Animation
+## Asynchronous Animation
 
 In the demo, 3 insect enemies can be seen in front of the player. These enemies are asynchronously animated (posing at different timepoints of the animation clip).
 
