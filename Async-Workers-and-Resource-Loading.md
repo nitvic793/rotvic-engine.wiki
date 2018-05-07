@@ -26,3 +26,24 @@ asyncWorker.EnqueueJob(jobDesc); //Enqueue the job to be performed in another th
 ### Implementation suggestions
 
 If you foresee a lot of asynchronous tasks, it might help to increase the worker count. Otherwise a worker count of 1 is more than enough for normal applications. 
+
+# Asynchronous Resource Initialization
+
+The CoreGame instance now loads all the initial resources asynchronously before initializing the main game instance. This allows the game instance to show a loading screen or perform other tasks while the resources are being loaded from the file system. 
+
+## Initialization order
+
+The order of initialization has now changed because of asynchronous resource loading:
+- CoreGame Initialization
+- Bind game instance.
+- Call `gameInstance->PreInitialize()` to run any pre-initialization logic. 
+- Load resources asynchronously.
+- Enter game loop; Calls 1gameInstance->Update()1. (Mind you, gameInstance->Initialize() hasn't been called. Hence, this won't cause an issue)
+- On Resource loading finish, `gameInstance->Initialize()` is called to run any game initialization logic which are dependent on resources. 
+
+Hence, ensure any logic which requires any resources being loaded by the `ResourceManager` class is called in `Game::Initialize()` or equivalent. 
+
+# Asynchronous resource loading during game runtime
+
+
+
