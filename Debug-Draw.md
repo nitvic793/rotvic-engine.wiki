@@ -4,7 +4,7 @@ The engine has a basic debug draw system which can be invoked anywhere in the sy
 
 ## Instantiation
 
-The debug draw is a singleton instance which is initialized by CoreGame. It uses different "Debug" shaders to draw the debug draw shapes. Although the Debug Draw system is a singleton, the instance itself need not be directly required to draw any debug draw shapes. Instead, `DebugDraw::Draw()` is a public static method which can be invoked anywhere it is required. 
+The debug draw system is a singleton instance which is initialized by CoreGame. It uses different "Debug" shaders to draw the debug draw shapes. Although the Debug Draw system is a singleton, the instance itself need not be directly required to draw any debug draw shapes. Instead, `DebugDraw::Draw()` is a public static method which can be invoked anywhere it is required. 
 
 ## Implementation
 
