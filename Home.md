@@ -33,12 +33,21 @@ The game loop runs and updates the logic in the following order:
 - Update all game entities bound to the game instance. 
 - Render all entities on screen. 
 
-### Rendering Details
+### Rendering 
 
 - Meshes: Each entity can have a mesh associated with it. This mesh represents the 3D model of the entity.
 - Materials: Each entity can also have a material associated with it. It uses the default shaders and textures if custom textures and shaders are not provided. A material can be applied to any number of entities
 - Lights: Currently only Point Light and Directional Light are supported. 
 - Skybox: Uses a cubemap to represent a sky and uses it's own shaders to render the skybox. 
+
+#### Rendering Order
+
+The rendering order is explicit in the implementation of `void CoreGame::Draw()` function. The order is as follows
+- Draw entities (along with wireframe if debug draw is enabled)
+- Skybox
+- Render queued debug draw shapes
+- UI Canvas
+- If enabled, render console text on screen. 
 
 ### IGame Interface
 
