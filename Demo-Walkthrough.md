@@ -1,17 +1,18 @@
-The following are the features of this demo -
+# Engine Demo
 
+All of the demo code can be seen in the Game.Core project. The following are the features implemented in this demo -
 
-### **Player Movement**
+### Player Movement
 
 Use W,A,D for navigation of the player (human character). On pressing 'W' the player moves forward and begins the walking animation. On pressing 'A' or 'D' the player is rotated as well as it's movement direction.
 
 
-### **Weapons System**
+### Weapons System
 
 Press 'Z' to switch between weapons. There are 3 weapon models in this demo. These weapons also move with the bone they are attached to (hand bone in this demo), as well as with the player as a whole. More info on skeletal animation page
 
 
-### **Asynchronous Animation**
+### Asynchronous Animation
 
 In the demo, 3 insect enemies can be seen in front of the player. These enemies are asynchronously animated (posing at different timepoints of the animation clip).
 
