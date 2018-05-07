@@ -11,8 +11,8 @@ This engine uses ReactPhysics3D for physics and collisions. ReactPhysics3D is wr
 - *Engine* - Contains the game engine framework. Consists of a rendering system with DirectX underneath and other interfaces which can be extended for a game. 
 - *Game.Core* - Implements engine interfaces and the game logic. 
 - *Game* - The main application project. Initializes the game.
-- *Engine.Tests* - Contains all engine related tests.
-- *Game.Core.Tests* - Contains all game logic related tests.
+- *Engine.Tests* - Contains all engine related tests. (Currently there are no tests)
+- *Game.Core.Tests* - Contains all game logic related tests. (Currently there are no tests)
 
 
 ## Engine Structure
