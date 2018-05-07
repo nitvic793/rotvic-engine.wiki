@@ -24,3 +24,12 @@ Press 'Z' to switch between weapons. There are 3 weapon models in this demo. The
 
 In the demo, 3 insect enemies can be seen in front of the player. These enemies are asynchronously animated (posing at different timepoints of the animation clip).
 
+## Tree: Asynchronous entity loading
+
+Move the main character to the left from the initial position and keep walking. You should notice a tree pop in and out of existence depending on the distance of the characters from the entity itself. This is to show case the asynchronous resource loading capability of the engine.   \
+
+**Systems**
+- *Async Resource Loading*: The mesh file and the textures are loaded to memory when the player is close by and then it is unloaded from memory when the player is farther away.
+- *Event System*: The entity is notified when the resources are loaded/unloaded. by the entity system.
+
+
