@@ -8,7 +8,7 @@ Use W,A,D for navigation of the player (human character). On pressing 'W' the pl
 
 ### **Weapons System**
 
-Press 'Z' to switch between weapons. There are 3 weapon models in this demo. These weapons also move with the bone they are attached to (hand bone in this demo), as well as with the player as a whole.
+Press 'Z' to switch between weapons. There are 3 weapon models in this demo. These weapons also move with the bone they are attached to (hand bone in this demo), as well as with the player as a whole. More info on skeletal animation page
 
 
 ### **Asynchronous Animation**
