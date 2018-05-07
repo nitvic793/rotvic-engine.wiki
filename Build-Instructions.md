@@ -4,5 +4,6 @@
 * Preprocessor Definitions - FBXSDK_SHARED
 * Additional Library Directories - $(SolutionDir)\FBXSDK\lib\
 * Additional Dependencies - libfbxsdk.lib
+* DLL - libfbxsdk.dll
 
 Set these properties for _Engine , Game, Game.Core_ projects
