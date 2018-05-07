@@ -15,6 +15,7 @@ Use W,A,D for navigation of the player (human character). On pressing 'W' the pl
 **Systems**
 - *Animation* : Animation of main character and blending. 
 - *Input*: Keyboard input. 
+- *Camera*: Third person camera attached to the player entity moves around with it. 
 
 ## Weapons System
 
@@ -32,4 +33,15 @@ Move the main character to the left from the initial position and keep walking. 
 - *Async Resource Loading*: The mesh file and the textures are loaded to memory when the player is close by and then it is unloaded from memory when the player is farther away.
 - *Event System*: The entity is notified when the resources are loaded/unloaded. by the entity system.
 
+## Terrain
+
+The scene contains a flat terrain with which the physics objects can interact with. The physics middleware issue of colliding with the terrain mesh which is anything other than flat persists. Hence, had to make the terrain flat.  
+
+## Debug Draw samples
+
+Open the console using the tilde(~) key and type in "SwitchCam". This should switch to the "FreeCam" mode. Move the camera around using the W,A,S and D keys and hold the left mouse button to rotate the camera. Above the terrain you should be able to see debug draw sample draw calls being drawn. 
+
+## Interactive physics objects
+
+There is a sphere and cube in the middle of the terrain entity. These objects are interactable. Move the player towards the objects and try colliding with them. The player characters collision box should collide with these objects and the physics middleware should move the objects around. 
 
