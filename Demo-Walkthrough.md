@@ -1,0 +1,17 @@
+The following are the features of this demo -
+
+
+# **Player Movement**
+
+Use W,A,D for navigation of the player (human character). On pressing 'W' the player moves forward and begins the walking animation. On pressing 'A' or 'D' the player is rotated as well as it's movement direction.
+
+
+# **Weapons System**
+
+Press 'Z' to switch between weapons. There are 3 weapon models in this demo. These weapons also move with the bone they are attached to (hand bone in this demo), as well as with the player as a whole.
+
+
+# **Asynchronous Animation**
+
+In the demo, 3 insect enemies can be seen in front of the player. These enemies are asynchronously animated (posing at different timepoints of the animation clip).
+
