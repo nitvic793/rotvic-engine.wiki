@@ -19,6 +19,10 @@ eventSystem->RegisterEventCallback("OnInitFinish", instancePtr, [&](void*)
 ```
 The above code will register an event called "OnInitFinish" which can be emitted anytime from any other system if so required. 
 
+### Considerations
+
+All of the events are processed in the main thread although any other thread can queue up an event. Since the main thread also handles the other processing, to keep the impact of an event from stalling the engine, it would be optimal to not run complex logic in event callbacks.
+
 ## Emitting an event
 
 To emit an event, the event name and the instance reference is required. There are two emit functions available - `void EventSystem::EmitEventImmediate(std::string eventType, void* args, void* instance)` and `void EventSystem::EmitEventQueued(std::string eventType, EventUpdateType update, void* args, void* instance)`. 
