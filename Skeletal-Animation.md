@@ -56,7 +56,7 @@ Weapons (or any item like shields, pauldrons and others kinds of armor) can be a
 
 * ***playerEntity** - 
 * **boneIndex** - index of bone that the weapon is attached to (which is the hand bone in this demo) 
-* **AttachToEntity(*playerEntity,boneIndex)** - 
+* ** AttachToEntity(*playerEntity,boneIndex) ** - 
 * **AddWeapon()** - adds weapon to list
 * **SwitchWeapon()** - iterates through list of weapons, one at a time
 
