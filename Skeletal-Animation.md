@@ -52,6 +52,8 @@ Animation blending is interpolating between two or more animation clips to achie
 
 ## Asynchronous Animation
 
+As seen in the demo, the bee enemies are animated asynchronously (posing at different times in the animation). This is done by offsetting the current time of the animation and recalculating the animation matrices.
+
 
 ## Weapons System
 
