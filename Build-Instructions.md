@@ -1,5 +1,9 @@
 Solution is already pre-built, these instructions are for a clean solution
 
+**Restore Nuget packages**
+
+* Right click on the solution and select "Restore Nuget packages" to ensure DirectXTK is installed. 
+
 **FBX SDK**
 
 * Additional Include Directories - $(SolutionDir)\FBXSDK\include\
