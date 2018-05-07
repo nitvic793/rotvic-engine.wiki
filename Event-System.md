@@ -26,3 +26,15 @@ To emit an event, the event name and the instance reference is required. There a
 ### Immediate event emit
 
 The `EmitEventImmediate` function will invoke the registered event callback immediately with given arguments. This will not queue the event or wait for any other process to finish. 
+
+### Queued event emit
+
+The function `EmitEventQueued` will queue the event emission until the next frame or next cycle depending on the event update type parameter provided. The `EventUpdateType` refers to the time the update will update - `GENERIC` type will process the events before the next frame's update logic, `PHYSICS` will only update the event when the next physics step is performed. 
+
+For example, 
+```C++
+eventSystem->EmitEventQueued("OnInitFinish", GENERIC, nullptr, instance); //Will queue the event for next frame
+```
+```C++
+events->EmitEventQueued("OnInitFinish", nullptr, instance); //Will invoke the event callback immediately.
+```
