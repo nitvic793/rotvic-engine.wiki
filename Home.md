@@ -35,6 +35,8 @@ The game loop runs and updates the logic in the following order:
 
 ### Rendering 
 
+The following are the primitives used by the rendering pipeline. 
+
 - Meshes: Each entity can have a mesh associated with it. This mesh represents the 3D model of the entity.
 - Materials: Each entity can also have a material associated with it. It uses the default shaders and textures if custom textures and shaders are not provided. A material can be applied to any number of entities
 - Lights: Currently only Point Light and Directional Light are supported. 
