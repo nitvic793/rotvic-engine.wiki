@@ -37,6 +37,7 @@ Expanded functionality including but not limited to:
 <ul>
 <li>The ability to change the background image for the test view</li>
 <li>Rotation for images and text</li>
+<li>Font style and thickness</li>
 <li>"Undo" functionality</li>
 <li>The ability to load in existing HUD configurations to edit them</li>
 </ul>
