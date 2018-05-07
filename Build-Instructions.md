@@ -8,4 +8,10 @@ Solution is already pre-built, these instructions are for a clean solution
 * Additional Dependencies - libfbxsdk.lib
 * DLL - libfbxsdk.dll (Available in FBXSDK folder)
 
+**ReactPhysics3D**
+* Additional Dependencies - reactphysics3d.lib
+* Additional Library Directories - $(SolutionDir)\Physics\
+* Include Directories - $(SolutionDir)\Physics\src
+* Library Directories - $(SolutionDir)\Physics
+
 Set these properties for _Engine , Game, Game.Core_ projects
