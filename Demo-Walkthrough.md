@@ -11,7 +11,7 @@ The loading screen consists of a "Loading.." text on screen along with a green g
 
 ## Player Movement
 
-Use W,A,D for navigation of the player (human character). On pressing 'W' the player moves forward and begins the walking animation. On pressing 'A' or 'D' the player is rotated as well as it's movement direction. 
+Use W,A,D for navigation of the player (human character). On pressing 'W' the player moves forward and begins the walking animation. On pressing 'A' or 'D' the player is rotated as well as it's movement direction. \s\s
 **Systems**
 - *Animation* : Animation of main character and blending. 
 - *Input*: Keyboard input. 
