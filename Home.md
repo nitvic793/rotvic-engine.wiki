@@ -33,6 +33,13 @@ The game loop runs and updates the logic in the following order:
 - Update all game entities bound to the game instance. 
 - Render all entities on screen. 
 
+### Rendering Details
+
+- Meshes: Each entity can have a mesh associated with it. This mesh represents the 3D model of the entity.
+- Materials: Each entity can also have a material associated with it. It uses the default shaders and textures if custom textures and shaders are not provided. A material can be applied to any number of entities
+- Lights: Currently only Point Light and Directional Light are supported. 
+- Skybox: Uses a cubemap to represent a sky and uses it's own shaders to render the skybox. 
+
 ### IGame Interface
 
 An abstract class which represents the game instance. This interface will contain require an concrete implementation of the game logic as an instance of a concrete IGame class binds with the Core Game instance. So, a typical game implementation will look like
@@ -73,13 +80,6 @@ auto entity = new Entity(resource->GetMesh("bee"), resource->GetMaterial("bee"),
 ...
 dynamic_cast<Flocker*>(entities["bee1"]->scripts[0])->Init(entities["bee1"], pEntity, &centroidForward, &centroidPosition, &entities); // Grab the flocker script and call its specialized initialization function
 ```
-
-### Rendering Details
-
-- Meshes: Each entity can have a mesh associated with it. This mesh represents the 3D model of the entity.
-- Materials: Each entity can also have a material associated with it. It uses the default shaders and textures if custom textures and shaders are not provided. A material can be applied to any number of entities
-- Lights: Currently only Point Light and Directional Light are supported. 
-- Skybox: Uses a cubemap to represent a sky and uses it's own shaders to render the skybox. 
 
 ### Input
 
