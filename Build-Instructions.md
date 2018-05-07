@@ -19,3 +19,17 @@ Solution is already pre-built, these instructions are for a clean solution
 * Library Directories - $(SolutionDir)\Physics
 
 Set these properties for _Engine , Game, Game.Core_ projects
+
+## Steps to build
+
+This project requires the Windows 10 SDK to be installed. 
+
+- Open project in Visual Studio 2017
+- Set project to build in x64 platform.
+- Set "Game" as startup project.
+- Build and run.
+
+## Known issues
+
+- The physics middleware (ReactPhysics3D) throws up a few warnings when building. Can be safely ignored. 
+- There is a slight change the physics middleware might throw an assert exception. This is a known 3rd party issue.  
