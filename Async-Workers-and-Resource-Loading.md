@@ -71,7 +71,7 @@ resourceManager->LoadMeshAsync("myMesh.obj", "OnFinishLoad", this); //Load myMes
 
 Similarly, `UnloadMeshAsync` can be used to unload the mesh object. This method will not unload the resources if there are other entities referring to the same mesh. 
 
-*Note: `UnloadMeshAsync` should not be used to unload a mesh which was not loaded using `LoadMeshAsync`. *
+*Note: `UnloadMeshAsync` should not be used to unload a mesh which was not loaded using `LoadMeshAsync`.*
 
 The code for unloading mesh is also similar to what it is to load a mesh. 
 
