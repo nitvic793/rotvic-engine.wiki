@@ -76,7 +76,7 @@ dynamic_cast<Flocker*>(entities["bee1"]->scripts[0])->Init(entities["bee1"], pEn
 
 The engine provides basic mouse input capabilities. The Mouse class is a singleton instance which can be retrieved by calling `Mouse::GetInstance()`. The class also provides a callback registration for mouse events such as MouseUp(), MouseDown(), MouseWheel() and MouseMove(). An example registration would look like
 
-```
+```C++
 mouse->RegisterOnMouseMoveCallback([&](WPARAM param, int x, int y)
 {
 	//Do logic here...
@@ -87,7 +87,7 @@ mouse->RegisterOnMouseMoveCallback([&](WPARAM param, int x, int y)
 
 The engine provides basic keyboard input capabilities. The Keyboard class is a singleton instance which can be retrieved by calling `Keyboard::GetInstance()`. It also exposes functions to check if a key is pressed or not and also allows action binding with multiple keys. A sample action binding would look like
 
-```
+```C++
 keyboard->AddAction("up", { Up,W }); //Where Up and W are enum values
 ```
 Hence, the it can be checked if an action is pressed by calling `keyboard->IsActionPressed("up")` which will return true if the keys *W* or the Up arrow are pressed. Calling `keyboard->AddAction()` again with the same action name will replace the existing keys with the given keys. 
