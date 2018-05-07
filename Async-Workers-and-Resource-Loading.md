@@ -27,9 +27,15 @@ asyncWorker.EnqueueJob(jobDesc); //Enqueue the job to be performed in another th
 
 If you foresee a lot of asynchronous tasks, it might help to increase the worker count. Otherwise a worker count of 1 is more than enough for normal applications. 
 
-# Asynchronous Resource Initialization
+# Asynchronous Resource Loading
 
 The CoreGame instance now loads all the initial resources asynchronously before initializing the main game instance. This allows the game instance to show a loading screen or perform other tasks while the resources are being loaded from the file system. 
+
+## Deferred contexts
+
+When loading resources asynchronously, the resource manager uses D3D11 deferred contexts to store any GPU bound commands in a separate thread and once the resource loading is done, the command list is passed to the main thread where the main context executes it. 
+
+Since the main context cannot be shared in multiple threads without proper synchronization, deferred contexts are used to ensure the main context is not corrupted all the while allowing multithreaded applications.
 
 ## Initialization order
 
