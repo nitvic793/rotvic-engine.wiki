@@ -1,3 +1,5 @@
+Solution is already pre-built, these instructions are for a clean solution
+
 **FBX SDK**
 
 * Additional Include Directories - $(SolutionDir)\FBXSDK\include\
