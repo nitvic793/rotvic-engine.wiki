@@ -84,4 +84,13 @@ eventSystem->RegisterCallback("UnloadFinished", this, [&](void* args){
 resourceManager->LoadMeshAsync("myMesh.obj", "UnloadFinished", this); //unLoad myMesh.obj and call event UnloadFinished with this instance when finished unloading. 
 ```
 
+## Async Entities
+
+`AsyncEntities` is a sample implementation which loads and unloads itself depending on it's distance from the "proximity target". The rendering system does not attempt to render a static entity if it's mesh or material is empty. This can be taken advantage of in more advanced implementations where large chunks of data can be loaded and only set as a mesh to the entity when required. 
+
+A sample `AsyncEntity` can be seen in Game.cpp with the following instantiation:
+```C++
+auto asyncEntity = new AsyncEntity("palm_tree.obj", rp3d::Vector3(-20, -8.65f, 1), dynamicsWorld);
+```
+
 
