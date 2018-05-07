@@ -41,9 +41,32 @@ The order of initialization has now changed because of asynchronous resource loa
 - Enter game loop; Calls 1gameInstance->Update()1. (Mind you, gameInstance->Initialize() hasn't been called. Hence, this won't cause an issue)
 - On Resource loading finish, `gameInstance->Initialize()` is called to run any game initialization logic which are dependent on resources. 
 
+The event "ResourceLoadComplete" is emitted by the resource manager, signalling the main thread to 
+
 Hence, ensure any logic which requires any resources being loaded by the `ResourceManager` class is called in `Game::Initialize()` or equivalent. 
 
 # Asynchronous resource loading during game runtime
 
+The `ResourceManager` allows the loading of "obj" file meshes with "mtl" file material data to be loaded asynchronously right now. Resources can be loaded or unloaded at any time using the following two functions:
 
+```C++
+void ResourceManager::LoadMeshAsync(std::string meshName, std::string eventType, void* instance);
+void ResourceManager::UnloadMeshAsync(std::string meshName, std::string eventType, void* instance)
+```
+
+## Usage
+
+`LoadMeshAsync` can be used to load "obj" files with "mtl" file material data as mentioned above. The "mtl" file usually contains the material data which can also be loaded asynchronously. The textures should be stored in the folder `Assets\Textures` and the models should be stored in `Assets\Models` folder for now. 
+
+The function also expects an `eventType` i.e. the name of the event to emit when the resources are loaded along with the `instance` with which to refer the event by. For example,
+
+```C++
+eventSystem->RegisterCallback("OnFinishLoad", this, [&](void* args){
+    //This event will be invoked when the mesh is finished loading along with it's material data. 
+    IsMeshLoaded = true; 
+    //Perform other logic.
+});
+resourceManager->LoadMeshAsync("myMesh.obj", "OnFinishLoad", this); //Load myMesh.obj and call event OnFinishLoad with this instance when done loading.
+
+```
 
