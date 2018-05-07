@@ -50,8 +50,19 @@ The shader uses a combination of vertex data Bone ID and Weights to calculate th
 Animation blending is interpolating between two or more animation clips to achieve a smooth transitions. In the demo, when the player state changes, for example when 'W' is pressed the character begins walking. The blending weight begins to increase to 1 or decrease to zero when a state transition occurs. This blending weight is passed to the vertex shader and determines the amount of interpolation between two animation clips.
 
 
+## Weapons System
+
+Weapons (or any item like shields, pauldrons and others kinds of armor) can be attached to the bone of a **playerEntity**. A vector of weapons (mesh + material) is stored in **weaponEntity** which it uses to change weapons. This is an overview of what this class does - 
+
+* *playerEntity - 
+* **boneIndex** - index of bone that the weapon is attached to (which is the hand bone in this demo) 
+* **AttachToEntity(*playerEntity,boneIndex)** - 
+* **AddWeapon()** - adds weapon to list
+* **SwitchWeapon()** - iterates through list of weapons, one at a time
+
 ## Links
 
+http://help.autodesk.com/view/FBX/2015/ENU/?guid=__files_GUID_F5981D3B_CD78_4733_8BFD_1302A870A4B0_htm
 https://www.gamedev.net/articles/programming/graphics/how-to-work-with-fbx-sdk-r3582
 http://www.codinglabs.net/article_world_view_projection_matrix.aspx
 
