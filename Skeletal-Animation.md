@@ -55,6 +55,8 @@ Animation blending is interpolating between two or more animation clips to achie
 
 ## Weapons System
 
+Implemented in **WeaponEntity.h**, **WeaponVS.hlsl**
+
 Weapons (or any item like shields, pauldrons and others kinds of armor) can be attached to the bone of a **playerEntity**. A vector of weapons (mesh + material) is stored in **weaponEntity** which it uses to change weapons. This is an overview of what this class does - 
 
 * **&playerEntity** - reference to player entity
