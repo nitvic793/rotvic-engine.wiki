@@ -54,9 +54,9 @@ Animation blending is interpolating between two or more animation clips to achie
 
 Weapons (or any item like shields, pauldrons and others kinds of armor) can be attached to the bone of a **playerEntity**. A vector of weapons (mesh + material) is stored in **weaponEntity** which it uses to change weapons. This is an overview of what this class does - 
 
-* ***playerEntity** - 
+* **&playerEntity** - reference to player entity
 * **boneIndex** - index of bone that the weapon is attached to (which is the hand bone in this demo) 
-* ** AttachToEntity(*playerEntity,boneIndex) ** - 
+* **AttachToEntity(&playerEntity,boneIndex)** - 
 * **AddWeapon()** - adds weapon to list
 * **SwitchWeapon()** - iterates through list of weapons, one at a time
 
