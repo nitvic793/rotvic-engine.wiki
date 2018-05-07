@@ -50,13 +50,6 @@ The shader uses a combination of vertex data Bone ID and Weights to calculate th
 Animation blending is interpolating between two or more animation clips to achieve a smooth transitions. In the demo, when the player state changes, for example when 'W' is pressed the character begins walking. The blending weight begins to increase to 1 or decrease to zero when a state transition occurs. This blending weight is passed to the vertex shader and determines the amount of interpolation between two animation clips.
 
 
-## Player Movement
-
-Implemented in Update() of **Game.cpp**
-
-The player movement is scripted in Game.cpp and uses the controls W,A,D to navigate. On pressing 'W' the player's velocity is set in a forward direction and the animation transition begins. On pressing 'A' & 'D' the forward direction as well as the player entity is rotated left and right along an axis. A collider and rigidbody is attached to the player entity. This required using some of reactphysics functions to complete.
-
-
 ## Links
 
 https://www.gamedev.net/articles/programming/graphics/how-to-work-with-fbx-sdk-r3582
