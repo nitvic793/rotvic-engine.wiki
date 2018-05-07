@@ -57,7 +57,7 @@ Each entity has a rigidBody that contains its physics properties (velocities, po
 ### "Scripting"
 There is an extendable Script class for "scripting" purposes. Simply create a new class in your Game.Core project and extend Script. Code away, and when you're done, create an instance in a vector of Script* objects in Game.cpp using the "new" keyword and pass that into the constructor for an entity. The entity will the run the Start method on startup and the Update every frame. You can also use <dynamic_cast> in Game to access any specialty functions you wrote in the script.
 ex. In the demo we have a script "Flocker"
-```
+```C++
 auto entity = new Entity(resource->GetMesh("bee"), resource->GetMaterial("bee"), rp3d::Vector3(0, -5, 25), dynamicsWorld, { new Flocker() }); // Initialize a bee with the flocker script attached
 ...
 dynamic_cast<Flocker*>(entities["bee1"]->scripts[0])->Init(entities["bee1"], pEntity, &centroidForward, &centroidPosition, &entities); // Grab the flocker script and call its specialized initialization function
