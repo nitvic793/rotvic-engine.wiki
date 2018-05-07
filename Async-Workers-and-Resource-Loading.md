@@ -67,6 +67,21 @@ eventSystem->RegisterCallback("OnFinishLoad", this, [&](void* args){
     //Perform other logic.
 });
 resourceManager->LoadMeshAsync("myMesh.obj", "OnFinishLoad", this); //Load myMesh.obj and call event OnFinishLoad with this instance when done loading.
-
 ```
+
+Similarly, `UnloadMeshAsync` can be used to unload the mesh object. This method will not unload the resources if there are other entities referring to the same mesh. 
+
+*Note: `UnloadMeshAsync` should not be used to unload a mesh which was not loaded using `LoadMeshAsync`. *
+
+The code for unloading mesh is also similar to what it is to load a mesh. 
+
+```C++
+eventSystem->RegisterCallback("UnloadFinished", this, [&](void* args){
+    //This event will be invoked when the mesh is finished unloading along with it's material data. 
+    IsMeshLoaded = false; 
+    //Perform other logic.
+});
+resourceManager->LoadMeshAsync("myMesh.obj", "UnloadFinished", this); //unLoad myMesh.obj and call event UnloadFinished with this instance when finished unloading. 
+```
+
 
