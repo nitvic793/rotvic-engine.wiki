@@ -29,6 +29,8 @@ This project requires the Windows 10 SDK to be installed.
 - Set "Game" as startup project.
 - Build and run.
 
+For more on the engine demo go to the [Demo Walkthrough](Demo-Walkthrough) page.
+
 ## Known issues
 
 - The physics middleware (ReactPhysics3D) throws up a few warnings when building. Can be safely ignored. 
