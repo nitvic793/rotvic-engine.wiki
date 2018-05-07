@@ -56,7 +56,8 @@ Each entity has a rigidBody that contains its physics properties (velocities, po
 
 ### UI
 Screen space UI elements (UIComponent) come in two forms: UIText and UIImage. All UIComponents are kept track of in a <std::string, UIComponent*> map inside IGame's instance of UICanvas. To easily create a HUD, use the HUD Editor (see: https://github.com/nitvic793/rotvic-engine/wiki/Console), and call the LoadHUDFile(std::string) method in your Game's Initialize method.    
-UI elements can also be created through code. Create a 
+UI elements can also be created through code.
+Ex. 
 ```C++
 new UIText(XMFLOAT3 position, std::wstring text, float size, SpriteFont* font, XMFLOAT4 color); // Constructor for UIText new UIImage(XMFLOAT3 position, XMFLOAT4 tint, std::string imageFilePath, SystemCore* core, XMFLOAT2 scale); // Constructor for UIImage
 uiCanvas->AddComponent(UIComponent* element, std::string key); // Add an element to the UI element map
