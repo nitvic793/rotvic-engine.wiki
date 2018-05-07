@@ -21,7 +21,17 @@ The engine interfaces and class structure will be defined here along with other 
 
 #### Core Game and System Core
 
-The Core Game class loads and initializes required resources, windows and binds DirectX to the main render target. Once initialization is complete, it enters into the main game loop. 
+The Core Game class loads and initializes required resources, windows and binds DirectX to the main render target. Once initialization is complete, it enters into the main game loop. The CoreGame class is responsible for running the the game loop and keeping track of the state of the game. 
+
+The game loop runs and updates the logic in the following order:
+- Update Timer. Ensure all timing related data is updated.
+- Clear the screen of any rendering artifacts.
+- If console is enabled, call the internal tick function of the console. 
+- Process all queued events.
+- Update the game instance's current camera. Calls the tick function of the camera. 
+- Update and call the tick function the game instance itself.
+- Update all game entities bound to the game instance. 
+- Render all entities on screen. 
 
 #### IGame Interface
 
