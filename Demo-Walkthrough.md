@@ -45,3 +45,6 @@ Open the console using the tilde(~) key and type in "SwitchCam". This should swi
 
 There is a sphere and cube in the middle of the terrain entity. These objects are interactable. Move the player towards the objects and try colliding with them. The player characters collision box should collide with these objects and the physics middleware should move the objects around. 
 
+## Console
+
+Use the tilde(~) key to open the console. Type in 'list' to list all available commands. For help, type in 'help commandName' to get help for the particular command. 
