@@ -14,6 +14,9 @@ This engine uses ReactPhysics3D for physics and collisions. ReactPhysics3D is wr
 - *Engine.Tests* - Contains all engine related tests. (Currently there are no tests)
 - *Game.Core.Tests* - Contains all game logic related tests. (Currently there are no tests)
 
+## Engine Demo
+
+Once you're done building the game solution, you can run the "Game" project to run Engine demo. For more on the engine demo go to [Demo Walkthrough](Demo-Walkthrough) page.
 
 ## Engine Structure
 
