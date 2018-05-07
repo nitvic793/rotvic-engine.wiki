@@ -56,7 +56,13 @@ Each entity has a rigidBody that contains its physics properties (velocities, po
 
 ### UI
 Screen space UI elements (UIComponent) come in two forms: UIText and UIImage. All UIComponents are kept track of in a <std::string, UIComponent*> map inside IGame's instance of UICanvas. To easily create a HUD, use the HUD Editor (see: https://github.com/nitvic793/rotvic-engine/wiki/Console), and call the LoadHUDFile(std::string) method in your Game's Initialize method.    
-UI elements can also be created through code. Create a new UIText(XMFLOAT3 position, std::wstring text, float size, SpriteFont* font, XMFLOAT4 color) or a UIImage(XMFLOAT3 position, XMFLOAT4 tint, std::string imageFilePath, SystemCore* core, XMFLOAT2 scale)
+UI elements can also be created through code. Create a 
+```C++
+new UIText(XMFLOAT3 position, std::wstring text, float size, SpriteFont* font, XMFLOAT4 color); // Constructor for UIText new UIImage(XMFLOAT3 position, XMFLOAT4 tint, std::string imageFilePath, SystemCore* core, XMFLOAT2 scale); // Constructor for UIImage
+uiCanvas->AddComponent(UIComponent* element, std::string key); // Add an element to the UI element map
+uiCanvas->mUIElements; // Get a component from the map
+uiCanvas->RemoveComponent(std::string key); // Add an element to the UI element map
+```
 
 ### "Scripting"
 There is an extendable Script class for "scripting" purposes. Simply create a new class in your Game.Core project and extend Script. Code away, and when you're done, create an instance in a vector of Script* objects in Game.cpp using the "new" keyword and pass that into the constructor for an entity. The entity will the run the Start method on startup and the Update every frame. You can also use <dynamic_cast> in Game to access any specialty functions you wrote in the script.
