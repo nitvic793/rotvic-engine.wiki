@@ -83,6 +83,8 @@ CreateCylinderCollider(rp3d::decimal radius, rp3d::decimal height); // Cylinder
 auto wEntity = new WeaponEntity(resource->GetMesh("mace"), resource->GetMaterial("mace"), rp3d::Vector3(0, 0, 5), dynamicsWorld); // An entity, complete with mesh, material, orientation, and physics world reference
 entity->CreateBoxCollider(rp3d::Vector3(.5, .5, .5)); // Add a box collider;
 ```
+For more reference on the physics, see http://www.reactphysics3d.com/usermanual.html
+
 ### UI
 Screen space UI elements (UIComponent) come in two forms: UIText and UIImage. All UIComponents are kept track of in a <std::string, UIComponent*> map inside IGame's instance of UICanvas. To easily create a HUD, use the HUD Editor (see: https://github.com/nitvic793/rotvic-engine/wiki/Console), and call the LoadHUDFile(std::string) method in your Game's Initialize method.    
 UI elements can also be created through code.
