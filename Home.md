@@ -72,9 +72,17 @@ An entity represents any object that will be part of the game instance or game "
 
 For example, `entities["myEntity"]->SetPosition(Vector3(1,1,1))` sets the position of the object in the game world. The entity class can be inherited and tweaked to define more custom behavior if required. 
 
-Each entity has a rigidBody that contains its physics properties (velocities, positions, colliders, etc.). Colliders can be added to entities by calling the desired Create[ColliderType]Collider() method with the right parameters.
-///////////////////////// ADD MORE ON PHYSICS HERE
-
+Each entity has a rigidBody that contains its physics properties (velocities, positions, colliders, etc.).    
+There are a variety of colliders available for use:
+```C++
+CreateSphereCollider(rp3d::decimal radius, std::string collisionGroupName = "default"); // Sphere
+CreateBoxCollider(rp3d::Vector3 halfwidths, rp3d::Vector3 offset = rp3d::Vector3(0, 0, 0), std::string collisionGroupName = "default"); // AABB
+CreateCapsuleCollider(rp3d::decimal radius, rp3d::decimal height); // Capsule
+CreateCylinderCollider(rp3d::decimal radius, rp3d::decimal height); // Cylinder
+// Example:
+auto wEntity = new WeaponEntity(resource->GetMesh("mace"), resource->GetMaterial("mace"), rp3d::Vector3(0, 0, 5), dynamicsWorld); // An entity, complete with mesh, material, orientation, and physics world reference
+entity->CreateBoxCollider(rp3d::Vector3(.5, .5, .5)); // Add a box collider;
+```
 ### UI
 Screen space UI elements (UIComponent) come in two forms: UIText and UIImage. All UIComponents are kept track of in a <std::string, UIComponent*> map inside IGame's instance of UICanvas. To easily create a HUD, use the HUD Editor (see: https://github.com/nitvic793/rotvic-engine/wiki/Console), and call the LoadHUDFile(std::string) method in your Game's Initialize method.    
 UI elements can also be created through code.
