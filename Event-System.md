@@ -40,5 +40,5 @@ For example,
 eventSystem->EmitEventQueued("OnInitFinish", GENERIC, nullptr, instance); //Will queue the event for next frame
 ```
 ```C++
-events->EmitEventQueued("OnInitFinish", nullptr, instance); //Will invoke the event callback immediately.
+events->EmitEventImmediate("OnInitFinish", nullptr, instance); //Will invoke the event callback immediately.
 ```
